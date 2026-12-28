@@ -7,29 +7,26 @@ use Illuminate\Http\Request;
 
 class BeasiswaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $query = Beasiswa::query();
-
+        // Sama seperti preview: cari di nama, deskripsi, dan penyelenggara (sumber)
         if ($request->filled('search')) {
-            $query->where(
-                'nama_beasiswa',
-                'like',
-                '%' . $request->search . '%'
-            );
+            $keyword = '%' . $request->search . '%';
+
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama_beasiswa', 'like', $keyword)
+                    ->orWhere('deskripsi', 'like', $keyword)
+                    ->orWhere('sumber', 'like', $keyword);
+            });
         }
 
-        if ($request->filled('kategori')) {
-            $query->where(
-                'kategori',
-                $request->kategori
-            );
+        // "Semua" berarti tanpa filter kategori
+        if ($request->filled('kategori') && $request->kategori !== 'Semua') {
+            $query->where('kategori', $request->kategori);
         }
 
-        $beasiswas = $query->latest()->paginate(10);
+        $beasiswas = $query->orderBy('id')->get();
         return view('beasiswa.index', compact('beasiswas'));
     }
 
