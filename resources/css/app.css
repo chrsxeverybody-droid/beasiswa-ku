@@ -9,3 +9,17 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+/* BEASISWA-KU - UPLOAD PDF */
+
+.dropzone-active {
+    border-color: #a61c3c !important;
+    background-color: #fff1f2 !important;
+}
+
+#pdf-dropzone {
+    transition: all 0.2s ease;
+}
+
+#pdf-dropzone:hover {
+    border-color: #a61c3c;
+}
