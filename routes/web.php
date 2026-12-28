@@ -1,52 +1,15 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PendaftaranController;
-use Illuminate\Support\Facades\Route;
 
-<<<<<<<<< Temporary merge branch 1
-Route::middleware(['auth'])
-    ->prefix('mahasiswa')
-    ->name('mahasiswa.')
-    ->group(function () {
+// ========================================
+// HALAMAN PUBLIK BEASISWA-KU
+// ========================================
 
-        // Menampilkan formulir pendaftaran
-        Route::get('/pendaftaran',
-            [PendaftaranController::class, 'create']
-        )->name('pendaftaran');
-
-        // Menyimpan pengajuan
-        Route::post('/pendaftaran',
-            [PendaftaranController::class, 'store']
-        )->name('pendaftaran.store');
-
-        // Melihat riwayat
-        Route::get('/riwayat',
-            [PendaftaranController::class, 'riwayat']
-        )->name('riwayat');
-
-        // Melihat detail pengajuan
-        Route::get('/riwayat/{id}',
-            [PendaftaranController::class, 'show']
-        )->name('pendaftaran.detail');
-
-        // Mengunggah dokumen revisi
-        Route::post('/riwayat/{id}/revisi',
-            [PendaftaranController::class, 'revisi']
-        )->name('pendaftaran.revisi');
-
-                // Halaman utama
-        Route::get('/', function () {
-            return redirect()->route('mahasiswa.riwayat');
-        });
-
-    });
-
-
-=========
+// Halaman utama
 Route::get('/', function () {
-    return view('welcome');
+    return view('public.home');
 });
 
 // Halaman daftar beasiswa
@@ -65,7 +28,49 @@ Route::get('/detail', function () {
 
 Route::middleware(['auth'])->group(function () {
 
-Route::get('/dashboard', function () {
-    return view('mahasiswa.dashboard');
+    Route::get('/dashboard', function () {
+        return view('mahasiswa.dashboard');
+    })->name('mahasiswa.dashboard');
+
 });
->>>>>>>>> Temporary merge branch 2
+
+// ========================================
+// FITUR PENDAFTARAN MAHASISWA (C)
+// ========================================
+
+Route::middleware(['auth'])
+    ->prefix('mahasiswa')
+    ->name('mahasiswa.')
+    ->group(function () {
+
+        // Menampilkan formulir pendaftaran
+        Route::get('/pendaftaran', [
+            PendaftaranController::class,
+            'create'
+        ])->name('pendaftaran');
+
+        // Menyimpan pengajuan beasiswa
+        Route::post('/pendaftaran', [
+            PendaftaranController::class,
+            'store'
+        ])->name('pendaftaran.store');
+
+        // Menampilkan riwayat pengajuan
+        Route::get('/riwayat', [
+            PendaftaranController::class,
+            'riwayat'
+        ])->name('riwayat');
+
+        // Menampilkan detail pengajuan
+        Route::get('/pendaftaran/{id}', [
+            PendaftaranController::class,
+            'show'
+        ])->name('pendaftaran.detail');
+
+        // Mengunggah dokumen revisi
+        Route::post('/riwayat/{id}/revisi', [
+            PendaftaranController::class,
+            'revisi'
+        ])->name('pendaftaran.revisi');
+
+    });
