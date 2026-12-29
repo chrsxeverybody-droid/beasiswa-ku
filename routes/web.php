@@ -71,4 +71,7 @@ Route::middleware(['auth'])
         Route::post('/riwayat/{id}/revisi', [PendaftaranController::class, 'revisi'])
             ->name('pendaftaran.revisi');
 
+         Route::get('/pendaftaran/{id}/dokumen/{dokumenId}', [PendaftaranController::class, 'download'])
+            ->name('dokumen.download');
+
     });
