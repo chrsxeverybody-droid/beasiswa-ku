@@ -10,17 +10,25 @@ use App\Http\Controllers\PendaftaranController;
 // Halaman utama
 Route::get('/', function () {
     return view('public.home');
-});
+})->name('home');
 
 // Halaman daftar beasiswa
 Route::get('/beasiswa', function () {
     return view('public.beasiswa');
-});
+})->name('beasiswa.index');
 
 // Halaman detail beasiswa
+Route::get('/beasiswa/{id}', function ($id) {
+    return view('public.detail', compact('id'));
+})->name('beasiswa.show');
+
 Route::get('/detail', function () {
     return view('public.detail');
 });
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
 
 // ========================================
 // DASHBOARD MAHASISWA
@@ -44,34 +52,23 @@ Route::middleware(['auth'])
     ->group(function () {
 
         // Menampilkan formulir pendaftaran
-        Route::get('/pendaftaran', [
-            PendaftaranController::class,
-            'create'
-        ])->name('pendaftaran');
+        Route::get('/pendaftaran', [PendaftaranController::class, 'create'])
+            ->name('pendaftaran');
 
         // Menyimpan pengajuan beasiswa
-        Route::post('/pendaftaran', [
-            PendaftaranController::class,
-            'store'
-        ])->name('pendaftaran.store');
+        Route::post('/pendaftaran', [PendaftaranController::class, 'store'])
+            ->name('pendaftaran.store');
 
         // Menampilkan riwayat pengajuan
-        Route::get('/riwayat', [
-            PendaftaranController::class,
-            'riwayat'
-        ])->name('riwayat');
+        Route::get('/riwayat', [PendaftaranController::class, 'riwayat'])
+            ->name('riwayat');
 
         // Menampilkan detail pengajuan
-        Route::get('/pendaftaran/{id}', [
-            PendaftaranController::class,
-            'show'
-        ])->name('pendaftaran.detail');
+        Route::get('/pendaftaran/{id}', [PendaftaranController::class, 'show'])
+            ->name('pendaftaran.detail');
 
         // Mengunggah dokumen revisi
-        Route::post('/riwayat/{id}/revisi', [
-            PendaftaranController::class,
-            'revisi'
-        ])->name('pendaftaran.revisi');
+        Route::post('/riwayat/{id}/revisi', [PendaftaranController::class, 'revisi'])
+            ->name('pendaftaran.revisi');
 
     });
-    require __DIR__.'/pendaftaran.php';
