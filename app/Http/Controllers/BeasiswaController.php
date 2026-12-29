@@ -7,13 +7,19 @@ use Illuminate\Http\Request;
 
 class BeasiswaController extends Controller
 {
+    // Data untuk katalog publik (/beasiswa)
+    public function katalog()
+    {
+        $beasiswa = Beasiswa::orderBy('id')->get();
+        return view('public.beasiswa', compact('beasiswa'));
+    }
+
     public function index(Request $request)
     {
         $query = Beasiswa::query();
-        // Sama seperti preview: cari di nama, deskripsi, dan penyelenggara (sumber)
+
         if ($request->filled('search')) {
             $keyword = '%' . $request->search . '%';
-
             $query->where(function ($q) use ($keyword) {
                 $q->where('nama_beasiswa', 'like', $keyword)
                     ->orWhere('deskripsi', 'like', $keyword)
@@ -21,7 +27,6 @@ class BeasiswaController extends Controller
             });
         }
 
-        // "Semua" berarti tanpa filter kategori
         if ($request->filled('kategori') && $request->kategori !== 'Semua') {
             $query->where('kategori', $request->kategori);
         }
@@ -38,7 +43,7 @@ class BeasiswaController extends Controller
     public function store(Request $request)
     {
         Beasiswa::create($this->validasi($request));
-        return redirect()->route('beasiswa.index');
+        return redirect()->route('kelola.beasiswa.index');
     }
 
     public function edit(Beasiswa $beasiswa)
@@ -49,13 +54,13 @@ class BeasiswaController extends Controller
     public function update(Request $request, Beasiswa $beasiswa)
     {
         $beasiswa->update($this->validasi($request));
-        return redirect()->route('beasiswa.index');
+        return redirect()->route('kelola.beasiswa.index');
     }
 
     public function destroy(Beasiswa $beasiswa)
     {
         $beasiswa->delete();
-        return redirect()->route('beasiswa.index');
+        return redirect()->route('kelola.beasiswa.index');
     }
 
     private function validasi(Request $request): array
