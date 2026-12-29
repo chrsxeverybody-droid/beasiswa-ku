@@ -16,4 +16,14 @@ class Beasiswa extends Model
     {
         return $this->hasMany(Pendaftaran::class);
     }
+
+    public function getNamaAttribute()
+    {
+        return $this->nama_beasiswa;
+    }
+
+    public function getDeadlineAttribute()
+    {
+        return $this->batas_waktu;
+    }
 }
