@@ -74,3 +74,4 @@ Route::middleware(['auth'])
         ])->name('pendaftaran.revisi');
 
     });
+    require __DIR__.'/pendaftaran.php';
